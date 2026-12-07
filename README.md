@@ -28,7 +28,7 @@ The downloadable theme ZIP includes the full `assets/` folder and all files need
 
 ## Preview or install in Shopify
 
-1. Download `purehavoc-shopify-theme.zip` from this repository.
+1. Download `purehavoc-shopify-theme-fixed.zip` from this repository.
 2. In Shopify admin, open **Online Store → Themes**.
 3. Choose **Add theme → Upload zip file** and select the ZIP.
 4. Preview the uploaded theme first. Publish it from Shopify only when you’re happy with the preview.
