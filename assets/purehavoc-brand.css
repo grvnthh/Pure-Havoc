@@ -1476,3 +1476,71 @@ h6,
     height: 62px;
   }
 }
+
+/* Mobile repair: keep desktop navigation out of the compact header and stack
+   the product artwork below the hero copy instead of over it. */
+@media screen and (max-width: 749px) {
+  #header-group #header-component header-menu,
+  #header-group #header-component .header__row--bottom,
+  #header-group #header-component .header__navigation-bar-row {
+    display: none !important;
+  }
+
+  #MainContent .ph-hero {
+    display: flex;
+    min-height: auto;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+    padding: 112px 20px 68px;
+  }
+
+  #MainContent .ph-hero__copy {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+  }
+
+  #MainContent .ph-hero__title {
+    font-size: clamp(3.45rem, 15.5vw, 5.1rem);
+  }
+
+  #MainContent .ph-hero__description {
+    max-width: 350px;
+    margin-top: 16px;
+    line-height: 1.55;
+  }
+
+  #MainContent .ph-hero__actions {
+    flex-wrap: wrap;
+    margin-top: 22px;
+  }
+
+  #MainContent .ph-hero__footnote {
+    margin-top: 22px;
+  }
+
+  #MainContent .ph-hero__visual {
+    position: relative;
+    z-index: 1;
+    inset: auto;
+    width: min(100%, 340px);
+    margin-inline: auto;
+    opacity: 1;
+  }
+
+  #MainContent .ph-hero__image-frame {
+    width: 100%;
+    max-height: none;
+    aspect-ratio: .82;
+    border-radius: 20px;
+  }
+
+  #MainContent .ph-hero__orbit-layer {
+    z-index: 0;
+  }
+
+  #MainContent .ph-hero__scroll-cue {
+    display: none;
+  }
+}
