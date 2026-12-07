@@ -1,0 +1,110 @@
+{% liquid
+  assign product_pool = collections.all.products
+  assign newest_first = product_pool | sort: 'published_at' | reverse
+  assign feature_product = newest_first.first
+  assign hero_image = ''
+  assign hero_alt = ''
+  if feature_product != blank
+    assign hero_image = feature_product.images[1] | default: feature_product.featured_image
+  endif
+  if hero_image != blank
+    assign hero_alt = hero_image.alt | default: feature_product.title
+  endif
+%}
+
+<section id="PureHavocHero-{{ section.id }}" class="ph-hero">
+  <div class="ph-hero__texture" aria-hidden="true"></div>
+  <div class="ph-hero__orbit-layer ph-hero__orbit-layer--one" data-ph-parallax="18" aria-hidden="true">
+    <div class="ph-hero__orbit ph-hero__orbit--one"></div>
+  </div>
+  <div class="ph-hero__orbit-layer ph-hero__orbit-layer--two" data-ph-parallax="-14" aria-hidden="true">
+    <div class="ph-hero__orbit ph-hero__orbit--two"></div>
+  </div>
+  <div class="ph-hero__orbit-layer ph-hero__orbit-layer--three" data-ph-parallax="12" aria-hidden="true">
+    <div class="ph-hero__orbit ph-hero__orbit--three"></div>
+  </div>
+  <div class="ph-hero__orbit-layer ph-hero__orbit-layer--four" data-ph-parallax="-10" aria-hidden="true">
+    <div class="ph-hero__orbit ph-hero__orbit--four"></div>
+  </div>
+
+  <div class="ph-hero__copy">
+    {% if section.settings.eyebrow != blank %}
+      <p class="ph-hero__eyebrow"><span class="ph-hero__status-dot"></span>{{ section.settings.eyebrow | escape }}</p>
+    {% endif %}
+    <h1 class="ph-hero__title">
+      <span>{{ section.settings.heading_line_1 | escape }}</span>
+      <em>{{ section.settings.heading_line_2 | escape }}</em>
+    </h1>
+    {% if section.settings.description != blank %}
+      <div class="ph-hero__description">{{ section.settings.description }}</div>
+    {% endif %}
+    <div class="ph-hero__actions">
+      {% if section.settings.button_label != blank %}
+        <a class="ph-button ph-button--light" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">
+          {{ section.settings.button_label | escape }} <span aria-hidden="true">↗</span>
+        </a>
+      {% endif %}
+      {% if section.settings.secondary_label != blank and feature_product != blank %}
+        <a class="ph-button ph-button--glass" href="{{ feature_product.url }}">
+          {{ section.settings.secondary_label | escape }} <span aria-hidden="true">↗</span>
+        </a>
+      {% endif %}
+    </div>
+    <p class="ph-hero__footnote">PURE HAVOC <span>·</span> MADE IN INDIA</p>
+  </div>
+
+  <div class="ph-hero__visual">
+    <div class="ph-hero__image-frame">
+      {% if hero_image != blank %}
+        {{ hero_image
+          | image_url: width: 1600
+          | image_tag:
+            class: 'ph-hero__image',
+            widths: '480, 720, 960, 1200, 1600',
+            sizes: '(min-width: 900px) 48vw, 100vw',
+            loading: 'eager',
+            fetchpriority: 'high',
+            alt: hero_alt
+        }}
+      {% else %}
+        <div class="ph-hero__image-placeholder" aria-hidden="true"><span>PURE<br>HAVOC</span></div>
+      {% endif %}
+      <div class="ph-hero__image-shade" aria-hidden="true"></div>
+      <span class="ph-hero__image-index">PH / DROP 01</span>
+
+      {% if feature_product != blank %}
+        <a class="ph-feature-card" href="{{ feature_product.url }}" aria-label="Shop {{ feature_product.title | escape }}">
+          <span class="ph-feature-card__label">FEATURED PIECE</span>
+          <span class="ph-feature-card__title">{{ feature_product.title | escape }}</span>
+          <span class="ph-feature-card__price">{{ feature_product.price | money }}</span>
+          <span class="ph-feature-card__arrow" aria-hidden="true">↗</span>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="ph-hero__scroll-cue" aria-hidden="true">
+    <span>SCROLL TO EXPLORE</span>
+    <i></i>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Pure Havoc editorial hero",
+  "tag": "div",
+  "class": "ph-hero-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "MADE IN INDIA · BUILT TO STAND OUT" },
+    { "type": "text", "id": "heading_line_1", "label": "Heading, first line", "default": "Wear it" },
+    { "type": "text", "id": "heading_line_2", "label": "Heading, accent line", "default": "loud." },
+    { "type": "richtext", "id": "description", "label": "Description", "default": "<p>Streetwear with original graphics for people who refuse to blend in.</p>" },
+    { "type": "text", "id": "button_label", "label": "Main button label", "default": "Shop the drop" },
+    { "type": "url", "id": "button_link", "label": "Main button link" },
+    { "type": "text", "id": "secondary_label", "label": "Second button label", "default": "View this drop" }
+  ],
+  "presets": [
+    { "name": "Pure Havoc editorial hero" }
+  ]
+}
+{% endschema %}
