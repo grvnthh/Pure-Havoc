@@ -12,9 +12,8 @@ A Shopify Online Store theme for Pure Havoc, with a monochrome editorial look in
 
 ## Theme source
 
-The repository root contains the Shopify theme:
+The repository root contains the Shopify theme code:
 
-- `assets/` — styles, scripts, icons, and the Pure Havoc logo
 - `blocks/` — theme blocks
 - `config/` — theme settings and configuration
 - `layout/` — storefront layout files
@@ -22,6 +21,8 @@ The repository root contains the Shopify theme:
 - `sections/` — storefront sections, including the custom hero and product list
 - `snippets/` — reusable Liquid components
 - `templates/` — page templates, including the homepage
+
+The downloadable theme ZIP includes the `assets/` folder needed to install the theme in Shopify.
 
 ## Preview or install in Shopify
 
