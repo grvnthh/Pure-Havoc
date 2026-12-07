@@ -1638,3 +1638,28 @@ h6,
     font-size: clamp(4rem, 7.5vw, 6rem);
   }
 }
+
+@media screen and (min-width: 750px) {
+  /* Keep the featured product caption anchored inside its image frame. */
+  #MainContent .ph-feature-card {
+    position: absolute;
+    z-index: 2;
+    right: clamp(12px, 2vw, 25px);
+    bottom: clamp(12px, 2vw, 25px);
+    left: clamp(12px, 2vw, 25px);
+    pointer-events: auto;
+  }
+
+  /* Leave breathing room around the hero copy and its buttons. */
+  #MainContent .ph-hero__orbit-layer--one {
+    top: 19%;
+    left: -4%;
+    opacity: .7;
+  }
+
+  #MainContent .ph-hero__orbit-layer--four {
+    bottom: 8%;
+    left: 4%;
+    opacity: .7;
+  }
+}
