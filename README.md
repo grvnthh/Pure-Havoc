@@ -1,18 +1,18 @@
 # Pure Havoc — Shopify Theme
 
-A Shopify Online Store theme for Pure Havoc, styled with a dark editorial streetwear look and motion inspired by the energy of [grvnth.xyz](https://grvnth.xyz/).
+A Shopify Online Store theme for Pure Havoc, with a monochrome editorial look inspired by the visual style and motion of [grvnth.xyz](https://grvnth.xyz/).
 
-## What’s included
+## Storefront design
 
-- A custom editorial homepage hero with the newest published product and its product link.
+- A full-height, centered homepage hero with the newest published product featured automatically.
+- Four floating glass forms, soft ambient light, gentle pointer parallax, and scroll reveals.
+- Instrument Serif headlines with Inter body text, monochrome styling, and glass-like buttons.
 - A **Featured** product grid that updates from the store’s products and sorts newest first.
-- The transparent Pure Havoc logo in `assets/pure-havoc-logo.png`.
-- Dark styling, subtle grain, glass-like details, hover effects, and scroll reveals.
-- Reduced-motion support and Shopify’s existing cart, product, collection, and theme editor features.
+- Shopify cart, product, collection, and theme editor features, with reduced-motion support.
 
 ## Theme source
 
-The repository root contains the Shopify theme. The main Shopify folders are:
+The repository root contains the Shopify theme:
 
 - `assets/` — styles, scripts, icons, and the Pure Havoc logo
 - `blocks/` — theme blocks
@@ -25,12 +25,12 @@ The repository root contains the Shopify theme. The main Shopify folders are:
 
 ## Preview or install in Shopify
 
-1. Download the repository as a ZIP, or use the `purehavoc-shopify-theme.zip` file in this repo.
+1. Download `purehavoc-shopify-theme.zip` from this repository.
 2. In Shopify admin, open **Online Store → Themes**.
 3. Choose **Add theme → Upload zip file** and select the ZIP.
 4. Preview the uploaded theme first. Publish it from Shopify only when you’re happy with the preview.
 
-The GitHub source is for editing and version history. Updating files here does not automatically publish changes to the live Shopify store.
+Updating files in GitHub keeps the source and version history up to date. It does not automatically publish changes to the live Shopify store.
 
 ## Product selection note
 
