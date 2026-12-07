@@ -6,6 +6,7 @@ A Shopify Online Store theme for Pure Havoc, with a monochrome editorial look in
 
 - A full-height, centered homepage hero with the newest published product featured automatically.
 - Four floating glass forms, soft ambient light, gentle pointer parallax, and scroll reveals.
+- Magnetic hero buttons, a sweeping highlight, pointer glow, and polished product-card hover effects.
 - Instrument Serif headlines with Inter body text, monochrome styling, and glass-like buttons.
 - A **Featured** product grid that updates from the store’s products and sorts newest first.
 - Shopify cart, product, collection, and theme editor features, with reduced-motion support.
@@ -14,6 +15,7 @@ A Shopify Online Store theme for Pure Havoc, with a monochrome editorial look in
 
 The repository root contains the Shopify theme code:
 
+- `assets/` — custom Pure Havoc styles and motion source
 - `blocks/` — theme blocks
 - `config/` — theme settings and configuration
 - `layout/` — storefront layout files
@@ -22,7 +24,7 @@ The repository root contains the Shopify theme code:
 - `snippets/` — reusable Liquid components
 - `templates/` — page templates, including the homepage
 
-The downloadable theme ZIP includes the `assets/` folder needed to install the theme in Shopify.
+The downloadable theme ZIP includes the full `assets/` folder and all files needed to install the theme in Shopify.
 
 ## Preview or install in Shopify
 
