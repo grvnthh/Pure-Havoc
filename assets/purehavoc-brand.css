@@ -1663,3 +1663,7 @@ h6,
     opacity: .7;
   }
 }
+
+@media screen and (min-width: 750px) {
+  #MainContent .ph-hero__orbit-layer--four { left: -5%; }
+}
