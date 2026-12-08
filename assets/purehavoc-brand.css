@@ -1734,3 +1734,52 @@ footer .social-links__list a, footer .social-links a { display: inline-flex; wid
  #header-group #header-component.header .header-logo__image-container { width:94px!important; height:62px!important; flex:0 0 94px; }
  #header-group #header-component.header .header-logo__image { width:110px!important; height:110px!important; }
 }
+
+
+/* Keep the two-column product grid readable on narrow screens. */
+@media screen and (max-width: 749px) {
+  #MainContent .product-card__content {
+    min-width: 0;
+    gap: 8px !important;
+  }
+
+  #MainContent .product-card__content .text-block.custom-typography,
+  #MainContent .product-card__content .text-block.custom-typography > *,
+  #MainContent .product-card__content .text-block.custom-typography h1,
+  #MainContent .product-card__content .text-block.custom-typography h2,
+  #MainContent .product-card__content .text-block.custom-typography h3,
+  #MainContent .product-card__content .text-block.custom-typography h4,
+  #MainContent .product-card__content .text-block.custom-typography h5,
+  #MainContent .product-card__content .text-block.custom-typography h6 {
+    font-size: clamp(13px, 3.5vw, 15px) !important;
+    line-height: 1.28 !important;
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
+  }
+
+  #MainContent .product-card__content product-price,
+  #MainContent .product-card__content product-price * {
+    min-width: 0;
+    font-size: clamp(11px, 3.1vw, 13px) !important;
+    line-height: 1.35 !important;
+  }
+
+  #MainContent .product-card__content product-price .price,
+  #MainContent .product-card__content product-price .price__regular,
+  #MainContent .product-card__content product-price .price__sale {
+    overflow-wrap: anywhere;
+  }
+
+  #MainContent [id*="section_x8mrnx"] .text-block {
+    width: min(100%, 34rem);
+    margin-inline: auto;
+    font-size: clamp(20px, 6vw, 26px) !important;
+    line-height: 1.2 !important;
+    text-wrap: balance;
+  }
+
+  #MainContent [id*="section_x8mrnx"] .text-block > * {
+    font-size: inherit !important;
+    line-height: inherit !important;
+  }
+}
