@@ -1719,3 +1719,18 @@ footer .social-links__list a, footer .social-links a { display: inline-flex; wid
   footer .footer-content { width: calc(100% - 28px); }
 }
 @media (prefers-reduced-motion: reduce) { #MainContent .product-card__content, #MainContent .collection-card, footer a { transition: none; } #MainContent .product-card__content:hover, #MainContent .collection-card:hover { transform: none; } }
+
+
+/* Keep the logo and controls inside the rounded header capsule. */
+#header-group #header-component.header .header__row--top { box-sizing:border-box; height:72px!important; min-height:72px!important; padding-block:0!important; }
+#header-group #header-component.header .header__columns { box-sizing:border-box; height:72px!important; min-height:72px!important; padding-block:0!important; --padding-block-start:0px!important; --padding-block-end:0px!important; align-items:center!important; }
+#header-group #header-component.header .header__column, #header-group #header-component.header .header-logo, #header-group #header-component.header .header-menu, #header-group #header-component.header .header-actions { height:72px; min-height:72px; align-items:center!important; }
+#header-group #header-component.header .header-logo__image-container { box-sizing:border-box; width:136px!important; height:72px!important; flex:0 0 136px; align-self:center; }
+#header-group #header-component.header .header-logo__image { width:164px!important; height:164px!important; max-width:none!important; top:50%!important; left:50%!important; transform:translate(-50%,-50%)!important; }
+#header-group #header-component.header .header-actions__action, #header-group #header-component.header .header-actions__action--search, #header-group #header-component.header .header-actions__action--account, #header-group #header-component.header .header-actions__action--cart { align-self:center!important; }
+@media screen and (max-width:749px) {
+ #header-group #header-component.header .header__row--top, #header-group #header-component.header .header__columns, #header-group #header-component.header .header__column, #header-group #header-component.header .header-logo, #header-group #header-component.header .header-menu, #header-group #header-component.header .header-actions { height:62px!important; min-height:62px!important; padding-block:0!important; }
+ #header-group #header-component.header .header__columns { --padding-block-start:0px!important; --padding-block-end:0px!important; }
+ #header-group #header-component.header .header-logo__image-container { width:94px!important; height:62px!important; flex:0 0 94px; }
+ #header-group #header-component.header .header-logo__image { width:110px!important; height:110px!important; }
+}
